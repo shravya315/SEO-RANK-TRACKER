@@ -1,4 +1,4 @@
-// user of register krane ke liye
+// user ko register krane ke liye
 
 import User from "../models/User.js";
 import brycpt from "bcrypt";
@@ -35,7 +35,7 @@ export const register= async(req, res)=>{
     }
 }
 
-// login user
+// user ko login krane ke liye
 
 export const login= async(req, res)=>{
     try{

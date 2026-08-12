@@ -15,7 +15,6 @@ export const addKeyword = async (req, res) => {
 
     // Extract domain
     let domain;
-
     try {
       const urlObj = new URL(
         url.startsWith("http") ? url : `https://${url}`

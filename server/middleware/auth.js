@@ -5,7 +5,7 @@ const auth = async (req, res, next) => {
     // Get Authorization header
     const authHeader = req.headers.authorization;
 
-    // Check if token exists
+    // dekhna h ki token already h ya nhi
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
       return res.status(401).json({
         success: false,
