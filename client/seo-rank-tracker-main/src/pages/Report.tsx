@@ -3,7 +3,6 @@ import { useParams, Link } from "react-router-dom";
 import ScoreGauge from "../components/ScoreGauge";
 import IssueCard from "../components/IssueCard";
 import { ArrowLeft, Globe, Clock, FileText, Image, Link2, Heading, Tag, AlertCircle, ExternalLink, Type, Search } from "lucide-react";
-import { dummyWebsiteAnalysis } from "../assets/assets";
 import { useApp } from "../context/AppContext";
 
 interface AnalysisData {
@@ -330,12 +329,12 @@ export default function Report() {
                                 <div className="space-y-2">
                                     {["h1", "h2", "h3", "h4", "h5", "h6"].map((tag) => {
                                         const count = analysis.headings[tag as keyof typeof analysis.headings] as number;
-                                        const maxBar = Math.max(analysis.headings.h1, analysis.headings.h2, analysis.headings.h3, analysis.headings.h4, analysis.headings.h5, analysis.headings.h6, 1);
+
                                         return (
                                             <div key={tag} className="flex items-center gap-3">
                                                 <span className="text-xs font-mono text-gray-400 w-6 uppercase">{tag}</span>
                                                 <div className="flex-1 h-6 rounded-lg bg-white/5 overflow-hidden">
-                                                    <div className="h-full rounded-lg gradient-bg transition-all" style={{ width: `${(count / maxBar) * 100}%`, minWidth: count > 0 ? "20px" : "0" }} />
+                                                    <div className="h-full rounded-lg gradient-bg transition-all" style={{ width: `${(count) * 100}%`, minWidth: count > 0 ? "20px" : "0" }} />
                                                 </div>
                                                 <span className={`text-sm font-bold w-6 text-right ${tag === "h1" && count !== 1 ? "text-danger" : ""}`}>{count}</span>
                                             </div>
@@ -462,16 +461,6 @@ export default function Report() {
 };
 
 const count = headings[tag as keyof typeof headings] as number;
-
-const maxBar = Math.max(
-  headings.h1,
-  headings.h2,
-  headings.h3,
-  headings.h4,
-  headings.h5,
-  headings.h6,
-  1
-);
                                         return (
                                             <div key={tag} className="flex items-center gap-3 p-2.5 bg-muted/30 border border-border rounded-lg" style={{ paddingLeft: `${i * 12 + 12}px` }}>
                                                 <span className="text-xs font-mono font-bold text-primary uppercase">&lt;{tag}&gt;</span>
